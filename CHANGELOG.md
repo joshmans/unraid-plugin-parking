@@ -1,5 +1,9 @@
 # Plugin Parking
 
+## 2026.12.19
+
+- **The package no longer touches system folders.** Earlier releases also stored entries for `/usr`, `/usr/local`, `/usr/local/emhttp` and `/usr/local/emhttp/plugins`, owned by the build machine's user, so installing one changed who owns those folders on the server. The package now holds only the plugin's own folder, owned by root, and the build refuses to produce one that holds anything else. If an earlier version changed them on your server they stay that way until the next reboot, or run `chown root:root /usr /usr/local /usr/local/emhttp /usr/local/emhttp/plugins` once.
+
 ## 2026.11.21
 
 - When loading a parked plugin fails, the error now says which plugin it was (`Could not load “<plugin>”`) instead of "Something went wrong". If the error carries no message, it says the request did not complete and to check the connection.
